@@ -1,3 +1,5 @@
+// src/pages/Destinations
+
 import { Link } from "react-router-dom";
 
 function Destinations() {

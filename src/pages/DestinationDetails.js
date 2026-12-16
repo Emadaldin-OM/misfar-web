@@ -1,3 +1,5 @@
+// src/pages/DestinationDetails
+
 import { useParams } from "react-router-dom";
 
 function DestinationDetails() {

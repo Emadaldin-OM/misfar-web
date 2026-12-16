@@ -1,3 +1,5 @@
+// src/pages/EditProfile
+
 import { useState } from "react";
 
 function EditProfile() {

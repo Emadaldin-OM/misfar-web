@@ -1,3 +1,4 @@
+// src/pages/AiTripGenerator
 function AiTripGenerator() {
   return (
     <div>

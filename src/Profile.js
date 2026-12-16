@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import "./styles/Profile.css";
 import profileBg from "./Images/home1.jpg";

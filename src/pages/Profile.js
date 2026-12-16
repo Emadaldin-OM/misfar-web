@@ -1,3 +1,5 @@
+// src/pages/Profile
+
 import { useState } from "react";
 
 function Profile() {

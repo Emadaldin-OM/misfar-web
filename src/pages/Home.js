@@ -1,3 +1,5 @@
+// src/pages/Home
+
 function Home() {
   return (
     <div>

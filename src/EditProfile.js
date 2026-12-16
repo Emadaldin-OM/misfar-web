@@ -1,3 +1,4 @@
+//src//EditProfile
 import React, { useState } from "react";
 import "./styles/EditProfile.css";
 import profileBg from "./Images/home1.jpg";

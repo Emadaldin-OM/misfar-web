@@ -92,6 +92,8 @@ const part1 = [
   ["footer.terms", "Terms & Conditions", "الشروط والأحكام"],
   ["footer.partners", "Partner with us", "كن شريكًا لنا"],
   ["footer.rights", "© 2026 Misfar. All rights reserved. Designed & Developed by Misfar Team.", "© 2026 Misfar. جميع الحقوق محفوظة. تصميم وتطوير فريق Misfar."],
+  ["footer.reference", "Reference", "المرجع"],
+  ["footer.ministry", "Ministry of Heritage and Tourism", "وزارة التراث والسياحة"],
   ["footer.modal_contact", "Contact Us", "تواصل معنا"],
   ["footer.contact_intro", "We'd love to hear from you! Reach the Misfar team through any of the channels below.", "يسعدنا سماعك! تواصل مع فريق Misfar عبر القنوات التالية."],
   ["footer.university", "University", "الجامعة"],

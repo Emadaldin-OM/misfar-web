@@ -1,3 +1,4 @@
+//OfflineBanner.js
 import React, { useState, useEffect } from "react";
 import { useLang } from "../i18n/LanguageContext";
 

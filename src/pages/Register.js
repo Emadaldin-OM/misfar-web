@@ -1,3 +1,5 @@
+// src/pages/Register
+
 function Register() {
   return (
     <div>

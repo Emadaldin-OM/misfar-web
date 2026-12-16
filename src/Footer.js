@@ -93,6 +93,9 @@ function Footer({ onNavigate = () => {}, onBrowse = () => {} }) {
             </div>
           </div>
 
+          <div className="footer-reference" style={{ textAlign:"center", fontSize:13, opacity:0.85, padding:"12px 0 4px" }}>
+            {t("footer.reference")}: <strong>{t("footer.ministry")}</strong>
+          </div>
           <div className="footer-bottom">
             <span className="footer-bottom-text">{t("footer.rights")}</span>
             <div className="footer-lang-switch"><span>🌍</span><LanguageSwitch compact /></div>

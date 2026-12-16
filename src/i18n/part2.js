@@ -77,6 +77,8 @@ const part2 = [
   // ── activities ──
   ["act.date_tba", "Date TBA", "الموعد سيُعلن لاحقًا"],
   ["act.default_loc", "Oman", "عُمان"],
+  ["act.none_title", "No upcoming activities right now", "لا توجد أنشطة قادمة حاليًا"],
+  ["act.none_body", "Activities are temporary and disappear once they end. Check back soon for new events.", "الأنشطة مؤقتة وتختفي تلقائيًا بعد انتهائها. عُد قريبًا لمعرفة الفعاليات الجديدة."],
 
   // ── categories ──
   ["val.Historic", "Historic", "تاريخي"],

@@ -11,9 +11,15 @@ export const BACKEND_ORIGIN = RAW_API.replace(/\/api\/?$/, "");
 export const CONTACT_EMAIL = process.env.REACT_APP_CONTACT_EMAIL || "misfarutas@gmail.com";
 export const INSTAGRAM_URL = "https://www.instagram.com/misfarutas/";
 
+// Photos that ship with the app (imported destinations such as plus968-*.jpg, commons-*.jpg) are served by the
+// FRONTEND from /public/destinations, so they keep working even when the backend disk is wiped on redeploy.
+// Photos uploaded from the Admin Dashboard get a uuid file name and are still served by the backend (/uploads).
+const UUID_FILE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.[a-z0-9]+$/i;
 export const resolveMediaUrl = (url) => {
   if (!url) return null;
   if (url.startsWith("data:") || url.startsWith("http")) return url;
+  const m = url.match(/^\/uploads\/destinations\/([^/]+)$/);
+  if (m && !UUID_FILE.test(m[1])) return `${process.env.PUBLIC_URL || ""}/destinations/${m[1]}`;
   return `${BACKEND_ORIGIN}${url}`;
 };
 
