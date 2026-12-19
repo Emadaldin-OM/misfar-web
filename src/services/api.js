@@ -105,6 +105,7 @@ export const destinationsAPI = {
   },
   getOne: (id) => apiFetch(`/destinations/${id}`),
   getReviews: (id) => apiFetch(`/destinations/${id}/reviews`),
+  getFeaturedReviews: (limit = 8) => apiFetch(`/destinations/reviews/featured?limit=${limit}`),
   addReview: (id, rating, comment) =>
     apiFetch(`/destinations/${id}/reviews`, {
       method: "POST",

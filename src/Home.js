@@ -2,13 +2,15 @@ import React, { useState, useEffect } from "react";
 import "./styles/Home.css";
 // الخلفية الواحدة فقط
 import homeTop from "./Images/home2.png";
-import { FaStar, FaGraduationCap, FaRobot, FaCalendarAlt, FaTags, FaLifeRing, FaShieldAlt, FaHotel, FaCrown } from "react-icons/fa";
+import { FaStar, FaGraduationCap, FaRobot, FaCalendarAlt, FaTags, FaLifeRing, FaShieldAlt, FaHotel, FaCrown, FaBolt, FaSmileBeam } from "react-icons/fa";
 import { FiSearch } from "react-icons/fi";
 import { destinationsAPI, recommendationsAPI, getToken } from "./services/api";
 import { fetchTrending } from "./services/notificationsClient";
 import { DESTINATIONS, mapApiDestination, Stars } from "./Destinations";
 import { useLang } from "./i18n/LanguageContext";
 import AdSlot from "./components/AdSlot";
+import FeaturedReviews from "./components/FeaturedReviews";
+import "./styles/HomeExtras.css";
 
 // Horizontal, swipeable row of destination cards (recommended / trending)
 function DestRail({ items, onOpen, tv, t }) {
@@ -169,25 +171,15 @@ function Home({ onNavigate, onOpenDestination, onSearchDestination }) {
               <div className="guarantee-content">
                 <div className="guarantee-left">
                   <ul>
-                    <li><span className="icon-bullet"></span>{t("home.g1")}</li>
-                    <li><span className="icon-bullet"></span>{t("home.g2")}</li>
-                    <li><span className="icon-bullet"></span>{t("home.g3")}</li>
-                    <li><span className="icon-bullet"></span>{t("home.g4")}</li>
+                    <li><span className="g-icon"><FaRobot /></span>{t("home.g1")}</li>
+                    <li><span className="g-icon"><FaBolt /></span>{t("home.g2")}</li>
+                    <li><span className="g-icon"><FaTags /></span>{t("home.g3")}</li>
+                    <li><span className="g-icon"><FaSmileBeam /></span>{t("home.g4")}</li>
                   </ul>
                 </div>
                 <div className="middle-line" />
                 <div className="guarantee-right">
-                  <div className="testimonial-card" dir="ltr">
-                    <div className="testimonial-header">
-                      <span className="name">Salim Al-Saady</span>
-                      <span className="stars"><FaStar /><FaStar /><FaStar /><FaStar /><FaStar /></span>
-                    </div>
-                    <p className="testimonial-text">
-                      I recently used Misfar to plan my trip to Nizwa and it made everything so easy. The AI trip planner suggested places I didn&apos;t even know about, and the itinerary was well organized. The interface is clean and very easy to use. I especially liked the bilingual support.
-                      <br />
-                      Highly recommended for anyone travelling in Oman!
-                    </p>
-                  </div>
+                  <FeaturedReviews />
                 </div>
               </div>
             </div>
