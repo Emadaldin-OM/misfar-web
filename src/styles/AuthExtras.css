@@ -1,0 +1,35 @@
+/* Clearer login / register pages + guest entry (loaded after Login.css) */
+.auth-head { text-align: center; margin-bottom: 2px; }
+.auth-head h1 { margin: 0; font-size: 22px; font-weight: 800; color: #1f2937; }
+.auth-head p { margin: 4px 0 0; font-size: 13.5px; color: #6b7280; line-height: 1.5; }
+
+.field .req { color: #e66a1d; margin-inline-start: 3px; }
+.pw-wrap { position: relative; display: flex; }
+.pw-wrap input { width: 100%; padding-inline-end: 52px; }
+.pw-toggle { position: absolute; inset-inline-end: 8px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; min-height: 0 !important;
+             border: 0; border-radius: 50%; background: transparent; color: #6b7280; font-size: 17px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.pw-toggle:hover { background: rgba(0, 0, 0, .06); }
+.field-hint { font-size: 12.5px; color: #6b7280; padding-inline: 6px; line-height: 1.4; }
+.field-hint.ok { color: #15803d; }
+.field-hint.bad { color: #b91c1c; }
+.field input.invalid { box-shadow: 0 0 0 2px rgba(220, 38, 38, .45), 0 5px 14px rgba(0, 0, 0, .08); }
+
+.auth-notice { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: 12px; padding: 10px 14px; font-size: 13.5px; text-align: center; line-height: 1.5; }
+.auth-divider { display: flex; align-items: center; gap: 12px; color: #9ca3af; font-size: 13px; margin: 2px 0; }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: #e5e7eb; }
+
+.auth-btn-secondary { height: 50px; border-radius: 25px; border: 2px solid #e66a1d; background: transparent; color: #c2540f; font-size: 15px; font-weight: 700; cursor: pointer; transition: .2s; }
+.auth-btn-secondary:hover { background: rgba(230, 106, 29, .1); }
+.auth-btn-secondary:disabled { opacity: .6; cursor: not-allowed; }
+
+.auth-guest { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.auth-guest button { background: transparent; border: 0; color: #374151; font-size: 15px; font-weight: 700; cursor: pointer; padding: 8px 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; }
+.auth-guest button:hover { background: rgba(0, 0, 0, .05); }
+.auth-guest small { color: #6b7280; font-size: 12.5px; text-align: center; line-height: 1.45; max-width: 36ch; }
+
+@media (max-width: 767px) {
+  .main-card { width: 100%; padding: 22px 16px; gap: 14px; border-radius: 24px; }
+  .logo-img { width: 96px; height: 96px; }
+  .form-card { padding: 18px 16px; gap: 14px; }
+  .field input { height: 50px; font-size: 16px; }   /* 16px stops iOS zooming into the field */
+}

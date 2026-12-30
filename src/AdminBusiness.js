@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { bizAdminAPI as api } from "./services/businessApi";
 
 const SUBTABS = [
-  ["overview", "📈 Overview"], ["businesses", "🏨 Businesses"], ["plans", "💳 Plans"], ["subs", "🧾 Subscriptions"],
+  ["overview", "📈 Overview"], ["businesses", "🏨 Businesses"], ["partners", "🤝 Partner requests"], ["plans", "💳 Plans"], ["subs", "🧾 Subscriptions"],
   ["bookings", "📅 Bookings & commission"], ["ads", "📣 Ads"], ["products", "🗺 Trip plans & orders"], ["learning", "🎓 Learning"], ["settings", "⚙ Settings"],
 ];
 
@@ -136,6 +136,40 @@ function AdminBusiness({ C }) {
                   {b.status !== "approved" && <button style={S.btn(C.green)} onClick={() => act(b.id, { status: "approved", admin_note: "" })}>Approve</button>}{" "}
                   {b.status !== "rejected" && <button style={S.btn(C.red)} onClick={() => reject(b.id)}>Reject</button>}{" "}
                   {b.status === "approved" && <button style={S.btn(C.border)} onClick={() => act(b.id, { status: "suspended" })}>Suspend</button>}
+                </td>
+              </tr>
+            ))}
+          </Table>
+        )}
+      </div>
+    );
+  };
+
+  const PartnerRequests = () => {
+    const [filter, setFilter] = useState("new");
+    const [rows, reload, err] = useLoad(() => api.partnerRequests(filter), [filter]);
+    const setStatus = async (id, status) => { const r = await api.setPartnerStatus(id, status); if (r.success) reload(); else alert(r.message); };
+    const typeLabel = { gov: "Government", edu: "Education", hotel: "Hotel", rest: "Restaurant", creator: "Creator", talent: "Talent", jobs: "Jobs" };
+    return (
+      <div style={S.card}>
+        <div style={{ display: "flex", gap: 8, marginBottom: 10, flexWrap: "wrap" }}>
+          {["new", "contacted", "closed", ""].map((s) => <button key={s || "all"} style={S.btn(filter === s ? C.orange : C.border)} onClick={() => setFilter(s)}>{s || "All"}</button>)}
+        </div>
+        <Err e={err} />
+        {rows === null ? "Loading…" : rows.length === 0 ? <span style={{ color: C.muted }}>No requests.</span> : (
+          <Table head={["Date", "From", "Type", "Message", "Status", ""]}>
+            {rows.map((p) => (
+              <tr key={p.id}>
+                <td style={S.td}>{new Date(p.created_at).toLocaleDateString()}</td>
+                <td style={S.td}><strong>{p.name}</strong>{p.organization ? <div style={{ color: C.muted, fontSize: 12 }}>{p.organization}</div> : null}
+                  <div style={{ fontSize: 12 }}><a href={`mailto:${p.email}`} style={{ color: C.orange }}>{p.email}</a></div>
+                  {p.phone ? <div style={{ color: C.muted, fontSize: 12 }}>{p.phone}</div> : null}</td>
+                <td style={S.td}>{typeLabel[p.type] || p.type}</td>
+                <td style={{ ...S.td, maxWidth: 360, whiteSpace: "pre-wrap" }}>{p.message}</td>
+                <td style={S.td}><span style={S.pill(p.status === "new" ? C.yellow : p.status === "contacted" ? C.blue : C.green)}>{p.status}</span></td>
+                <td style={{ ...S.td, whiteSpace: "nowrap" }}>
+                  {p.status !== "contacted" && <button style={S.btn(C.blue)} onClick={() => setStatus(p.id, "contacted")}>Contacted</button>}{" "}
+                  {p.status !== "closed" && <button style={S.btn(C.green)} onClick={() => setStatus(p.id, "closed")}>Close</button>}
                 </td>
               </tr>
             ))}
@@ -308,7 +342,7 @@ function AdminBusiness({ C }) {
     );
   };
 
-  const view = { overview: Overview, businesses: Businesses, plans: Plans, subs: Subs, bookings: Bookings, ads: Ads, products: Products, learning: Learning, settings: Settings }[sub];
+  const view = { overview: Overview, businesses: Businesses, partners: PartnerRequests, plans: Plans, subs: Subs, bookings: Bookings, ads: Ads, products: Products, learning: Learning, settings: Settings }[sub];
   const View = view;
   return (
     <div>

@@ -42,6 +42,12 @@ const mapUser = (u) => ({
  bookmarksCount: u.bookmarks_count,
 });
 const PUBLIC_PAGES = ["login", "register"];
+// Guest mode: browse without an account (kept only for this browser tab).
+const GUEST_KEY = "misfar_guest";
+const isGuest = () => { try { return sessionStorage.getItem(GUEST_KEY) === "1"; } catch { return false; } };
+const setGuest = (on) => { try { on ? sessionStorage.setItem(GUEST_KEY, "1") : sessionStorage.removeItem(GUEST_KEY); } catch { /* storage blocked */ } };
+// Pages that need a real account (their server endpoints require login).
+const AUTH_ONLY = ["profile", "editProfile", "bookings", "business", "premium", "tripBuilder", "aiTrip", "admin"];
 const KNOWN_PAGES = [
  "login",
  "register",
@@ -65,8 +71,9 @@ const KNOWN_PAGES = [
 ];
 function App() {
  const [currentPage, setCurrentPage] = useState(
-   getToken() ? "home" : "login"
+   getToken() || isGuest() ? "home" : "login"
  );
+ const [loginNotice, setLoginNotice] = useState(false);
  const [selectedDestination, setSelectedDestination] =
    useState(null);
  const [destinationSearch, setDestinationSearch] =
@@ -99,7 +106,10 @@ function App() {
      if (!KNOWN_PAGES.includes(page)) {
        page = getToken() ? "home" : "login";
      }
-     if (!getToken() && !PUBLIC_PAGES.includes(page)) {
+     if (!getToken() && !PUBLIC_PAGES.includes(page) && !isGuest()) {
+       page = "login";
+     }
+     if (!getToken() && AUTH_ONLY.includes(page)) {
        page = "login";
      }
      if (getToken() && PUBLIC_PAGES.includes(page)) {
@@ -113,9 +123,12 @@ function App() {
    // eslint-disable-next-line react-hooks/exhaustive-deps
  }, []);
  const goTo = useCallback((page) => {
-   setCurrentPage(page);
-   if (window.history.state?.page !== page) {
-     window.history.pushState({ page }, "");
+   const blocked = !getToken() && AUTH_ONLY.includes(page);
+   const target = blocked ? "login" : page;
+   setLoginNotice(blocked);
+   setCurrentPage(target);
+   if (window.history.state?.page !== target) {
+     window.history.pushState({ page: target }, "");
    }
  }, []);
  useEffect(() => {
@@ -149,7 +162,12 @@ function App() {
    setDestinationCategory(category);
    goTo("destinations");
  };
+ const handleGuest = () => {
+   setGuest(true);
+   goTo("home");
+ };
  const handleLogin = (user) => {
+   setGuest(false);
    if (user) {
      setProfileData(mapUser(user));
    }
@@ -161,6 +179,7 @@ function App() {
      await authAPI.logout();
    } catch {}
    clearTokens();
+   setGuest(false);
    setProfileData(null);
    goTo("login");
  };
@@ -185,6 +204,8 @@ function App() {
 <Login
          onLogin={handleLogin}
          onGoRegister={() => goTo("register")}
+         onGuest={handleGuest}
+         notice={loginNotice}
        />
 </>
    );
@@ -195,6 +216,7 @@ function App() {
 <OfflineBanner />
 <Register
          onBackToLogin={() => goTo("login")}
+         onGuest={handleGuest}
          onRegistered={handleLogin}
        />
 </>

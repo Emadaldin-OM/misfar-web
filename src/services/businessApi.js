@@ -63,6 +63,7 @@ export const productAPI = {
   orders: () => request("/orders/me"),
 };
 export const learningAPI = { list: () => request("/learning") };
+export const partnerAPI = { submit: (b) => request("/partner-requests", { method: "POST", body: b }) };
 
 const A = "/admin-biz";
 const crud = (p) => ({
@@ -85,6 +86,8 @@ export const bizAdminAPI = {
   bookings: (status) => request(`${A}/bookings${qs({ status })}`),
   commissions: () => request(`${A}/commissions`),
   settle: (businessId) => request(`${A}/commissions/${businessId}/settle`, { method: "PUT" }),
+  partnerRequests: (status) => request(`${A}/partner-requests${qs({ status })}`),
+  setPartnerStatus: (id, status) => request(`${A}/partner-requests/${id}/status`, { method: "PUT", body: { status } }),
   settings: () => request(`${A}/settings`),
   saveSettings: (b) => request(`${A}/settings`, { method: "PUT", body: b }),
 };
