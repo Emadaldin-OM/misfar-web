@@ -2,16 +2,10 @@
 import React, { useState, useRef, useEffect } from "react";
 import { chatbotAPI } from "../services/api";
 import { useLang } from "../i18n/LanguageContext";
+import "../styles/ChatExtras.css";
 
-// The label is translated for the UI; the text actually sent to the server stays English
-// because the current chatbot backend understands English keywords only.
-const QUICK_REPLIES = [
-  { key: "chat.q1", send: "Best places to visit in Oman?" },
-  { key: "chat.q2", send: "What's the weather like?" },
-  { key: "chat.q3", send: "Help me plan a trip" },
-  { key: "chat.q4", send: "Restaurants in Muscat" },
-  { key: "chat.q5", send: "How to get to Nizwa?" },
-];
+// Quick replies are sent in the language of the interface; the assistant answers in Arabic or English.
+const QUICK_REPLIES = ["chat.q1", "chat.q2", "chat.q3", "chat.q4", "chat.q5"];
 
 function Chatbot() {
   const { t, locale, lang } = useLang();
@@ -56,13 +50,13 @@ function Chatbot() {
     setMessages((prev) => [...prev, { role: "user", text: trimmed, time: timeNow() }]);
     setLoading(true);
     try {
-      const res = await chatbotAPI.sendMessage(trimmed, conversationId);
+      const res = await chatbotAPI.sendMessage(trimmed, conversationId, lang);
       if (res.success) {
         if (res.data.conversation_id) setConversationId(res.data.conversation_id);
         setMessages((prev) => [...prev, { role: "bot", text: res.data.reply, time: timeNow() }]);
         if (!open) setUnread((u) => u + 1);
       } else {
-        setMessages((prev) => [...prev, { role: "bot", key: "chat.err_connect", time: timeNow() }]);
+        setMessages((prev) => [...prev, res && res.message ? { role: "bot", text: res.message, time: timeNow() } : { role: "bot", key: "chat.err_connect", time: timeNow() }]);
       }
     } catch {
       setMessages((prev) => [...prev, { role: "bot", key: "chat.err_trouble", time: timeNow() }]);
@@ -101,7 +95,6 @@ function Chatbot() {
           </header>
 
           <div className="mf-chat-body">
-            {lang === "ar" && <div className="mf-chat-note">{t("chat.lang_note")}</div>}
             {messages.map((msg, i) => (
               <div key={i} className={`mf-chat-row ${msg.role}`}>
                 <div className="mf-chat-line">
@@ -121,8 +114,8 @@ function Chatbot() {
 
           {messages.length <= 2 && (
             <div className="mf-chat-quick">
-              {QUICK_REPLIES.map((q) => (
-                <button key={q.key} onClick={() => sendMessage(q.send)}>{t(q.key)}</button>
+              {QUICK_REPLIES.map((key) => (
+                <button key={key} onClick={() => sendMessage(t(key))}>{t(key)}</button>
               ))}
             </div>
           )}

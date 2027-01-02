@@ -158,10 +158,10 @@ export const recommendationsAPI = {
 
 // ── Chatbot ───────────────────────────────────────────────────
 export const chatbotAPI = {
-  sendMessage: (message, conversation_id = null) =>
+  sendMessage: (message, conversation_id = null, lang = "en") =>
     apiFetch("/chatbot/message", {
       method: "POST",
-      body: JSON.stringify({ message, conversation_id }),
+      body: JSON.stringify({ message, conversation_id, lang }),
     }),
 };
 

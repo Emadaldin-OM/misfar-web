@@ -1,0 +1,2 @@
+/* chat bubbles keep the line breaks and bullet lists of the assistant's answers */
+.mf-chat-bubble { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }

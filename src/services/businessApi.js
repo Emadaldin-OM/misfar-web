@@ -64,6 +64,7 @@ export const productAPI = {
 };
 export const learningAPI = { list: () => request("/learning") };
 export const partnerAPI = { submit: (b) => request("/partner-requests", { method: "POST", body: b }) };
+export const supportAPI = { submit: (b) => request("/support-requests", { method: "POST", body: b }) };
 
 const A = "/admin-biz";
 const crud = (p) => ({
@@ -88,6 +89,8 @@ export const bizAdminAPI = {
   settle: (businessId) => request(`${A}/commissions/${businessId}/settle`, { method: "PUT" }),
   partnerRequests: (status) => request(`${A}/partner-requests${qs({ status })}`),
   setPartnerStatus: (id, status) => request(`${A}/partner-requests/${id}/status`, { method: "PUT", body: { status } }),
+  supportRequests: (status) => request(`${A}/support-requests${qs({ status })}`),
+  setSupportStatus: (id, status) => request(`${A}/support-requests/${id}/status`, { method: "PUT", body: { status } }),
   settings: () => request(`${A}/settings`),
   saveSettings: (b) => request(`${A}/settings`, { method: "PUT", body: b }),
 };

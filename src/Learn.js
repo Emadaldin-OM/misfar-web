@@ -8,7 +8,6 @@ import { DESTINATIONS, mapApiDestination, getLocalImage } from "./Destinations";
 import { learningAPI } from "./services/businessApi";
 import AdSlot from "./components/AdSlot";
 import { useLang } from "./i18n/LanguageContext";
-import { mailtoLink } from "./config";
 
 const storageKey = () => `misfar_learn_${getUser()?.id || "guest"}`;
 const loadProgress = () => {
@@ -265,7 +264,7 @@ export default function Learn({ onNavigate = () => {}, onOpenDestination = () =>
             <h3>{t("learn.schools_title")}</h3>
             <p>{t("learn.schools_body")}</p>
           </div>
-          <a className="learn-btn" href={mailtoLink(t("partners.mail_subject", { type: t("partners.t_edu") }), "")}>{t("learn.schools_btn")}</a>
+          <button type="button" className="learn-btn" onClick={() => onNavigate("partners")}>{t("learn.schools_btn")}</button>
         </section>
       </div>
     </div>

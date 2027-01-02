@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { bizAdminAPI as api } from "./services/businessApi";
 
 const SUBTABS = [
-  ["overview", "📈 Overview"], ["businesses", "🏨 Businesses"], ["partners", "🤝 Partner requests"], ["plans", "💳 Plans"], ["subs", "🧾 Subscriptions"],
+  ["overview", "📈 Overview"], ["businesses", "🏨 Businesses"], ["partners", "🤝 Partner requests"], ["support", "🛟 Support messages"], ["plans", "💳 Plans"], ["subs", "🧾 Subscriptions"],
   ["bookings", "📅 Bookings & commission"], ["ads", "📣 Ads"], ["products", "🗺 Trip plans & orders"], ["learning", "🎓 Learning"], ["settings", "⚙ Settings"],
 ];
 
@@ -179,6 +179,38 @@ function AdminBusiness({ C }) {
     );
   };
 
+  const SupportRequests = () => {
+    const [filter, setFilter] = useState("new");
+    const [rows, reload, err] = useLoad(() => api.supportRequests(filter), [filter]);
+    const setStatus = async (id, status) => { const r = await api.setSupportStatus(id, status); if (r.success) reload(); else alert(r.message); };
+    const topicLabel = { tech: "Technical", account: "Account", content: "Content/review", feedback: "Feedback", other: "Other" };
+    return (
+      <div style={S.card}>
+        <div style={{ display: "flex", gap: 8, marginBottom: 10, flexWrap: "wrap" }}>
+          {["new", "answered", "closed", ""].map((s) => <button key={s || "all"} style={S.btn(filter === s ? C.orange : C.border)} onClick={() => setFilter(s)}>{s || "All"}</button>)}
+        </div>
+        <Err e={err} />
+        {rows === null ? "Loading…" : rows.length === 0 ? <span style={{ color: C.muted }}>No messages.</span> : (
+          <Table head={["Date", "From", "Topic", "Message", "Status", ""]}>
+            {rows.map((p) => (
+              <tr key={p.id}>
+                <td style={S.td}>{new Date(p.created_at).toLocaleDateString()}</td>
+                <td style={S.td}><strong>{p.name || p.user_name || "—"}</strong><div style={{ fontSize: 12 }}><a href={`mailto:${p.email}`} style={{ color: C.orange }}>{p.email}</a></div></td>
+                <td style={S.td}>{topicLabel[p.topic] || p.topic}</td>
+                <td style={{ ...S.td, maxWidth: 360, whiteSpace: "pre-wrap" }}>{p.message}{p.device ? <div style={{ color: C.muted, fontSize: 11, marginTop: 6 }}>{p.device}</div> : null}</td>
+                <td style={S.td}><span style={S.pill(p.status === "new" ? C.yellow : p.status === "answered" ? C.blue : C.green)}>{p.status}</span></td>
+                <td style={{ ...S.td, whiteSpace: "nowrap" }}>
+                  {p.status !== "answered" && <button style={S.btn(C.blue)} onClick={() => setStatus(p.id, "answered")}>Answered</button>}{" "}
+                  {p.status !== "closed" && <button style={S.btn(C.green)} onClick={() => setStatus(p.id, "closed")}>Close</button>}
+                </td>
+              </tr>
+            ))}
+          </Table>
+        )}
+      </div>
+    );
+  };
+
   const Plans = () => (
     <Editor title="Subscription plans (you set the names and prices)" crud={api.plans}
       defaults={{ audience: "business", period_months: 1, is_active: true, boosts_listing: false, features: "" }}
@@ -342,7 +374,7 @@ function AdminBusiness({ C }) {
     );
   };
 
-  const view = { overview: Overview, businesses: Businesses, partners: PartnerRequests, plans: Plans, subs: Subs, bookings: Bookings, ads: Ads, products: Products, learning: Learning, settings: Settings }[sub];
+  const view = { overview: Overview, businesses: Businesses, partners: PartnerRequests, support: SupportRequests, plans: Plans, subs: Subs, bookings: Bookings, ads: Ads, products: Products, learning: Learning, settings: Settings }[sub];
   const View = view;
   return (
     <div>

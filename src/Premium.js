@@ -5,6 +5,9 @@ import { planAPI, productAPI } from "./services/businessApi";
 import { getToken } from "./services/api";
 import { useLang } from "./i18n/LanguageContext";
 
+// plan features may be written as "English text || النص العربي" so one list serves both languages
+const pickFeature = (x, lang) => { const [en, ar] = String(x).split(" || "); return lang === "ar" && ar ? ar.trim() : en.trim(); };
+
 export default function Premium() {
   const { t, lang, locale } = useLang();
   const [tab, setTab] = useState("premium");
@@ -76,7 +79,7 @@ export default function Premium() {
                 <div key={p.id} className="plan-card">
                   <strong>{L(p, "name")}</strong>
                   <span className="plan-price">{Number(p.price_omr).toFixed(3)} {t("common.omr")} <small>/ {p.period_months} {t("biz.months")}</small></span>
-                  <ul>{(p.features || []).map((x, i) => <li key={i}>{x}</li>)}</ul>
+                  <ul>{(p.features || []).map((x, i) => <li key={i}>{pickFeature(x, lang)}</li>)}</ul>
                   <button className="learn-btn" disabled={!!current || !!pending} onClick={() => subscribe(p.id)}>{t("biz.subscribe")}</button>
                 </div>
               ))}
